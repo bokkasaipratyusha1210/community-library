@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #1e293b;
+        }
+
+        header {
+            background: #14283f;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0 0 12px;
+            font-size: 36px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .eyebrow {
+            color: #0f766e;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        header .eyebrow {
+            color: #5eead4;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 15px 0 35px;
+        }
+
+        .stat, .book-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .stat h2 {
+            margin: 0 0 8px;
+            color: #0f766e;
+        }
+
+        .stat p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .book-card {
+            border-top: 4px solid #0f766e;
+        }
+
+        .rank {
+            font-size: 13px;
+            color: #0f766e;
+            font-weight: bold;
+        }
+
+        .book-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .author {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .borrow-count {
+            display: inline-block;
+            background: #ccfbf1;
+            color: #115e59;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .section-description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            margin: 12px 0 20px;
+        }
+
+        input:focus {
+            outline: 2px solid #0f766e;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #14283f;
+            color: white;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .message {
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            background: #14283f;
+            color: #cbd5e1;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .popular-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+        body {
+    background: #faf7f2;
+    color: #493b32;
+    font-family: Georgia, serif;
+}
+
+header {
+    background: #e9dfd0;
+    color: #493b32;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 44px;
+    font-weight: normal;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #79695c;
+}
+
+.eyebrow, header .eyebrow {
+    color: #a16d52;
+}
+
+.stat, .book-card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #493b320a;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat:nth-child(1),
+.book-card:nth-child(1) {
+    background: #eee0d5;
+}
+
+.stat:nth-child(2),
+.book-card:nth-child(2) {
+    background: #e3e8db;
+}
+
+.stat:nth-child(3),
+.book-card:nth-child(3) {
+    background: #f0e5cf;
+}
+
+.stat h2, .rank {
+    color: #a16d52;
+}
+
+.stat p, .author,
+.section-description {
+    color: #79695c;
+}
+
+.book-card {
+    transition: transform 0.3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.borrow-count {
+    background: #ffffff90;
+    color: #79695c;
+}
+
+input {
+    background: #fffdf9;
+    border: 1px solid #ddd0c0;
+    border-radius: 30px;
+    padding: 16px 22px;
+}
+
+input:focus {
+    outline: 2px solid #a8b59a;
+}
+
+.table-wrapper {
+    border: 1px solid #e9dfd0;
+    border-radius: 18px;
+}
+
+th {
+    background: #a16d52;
+    color: #ffffff;
+}
+
+td {
+    border-bottom: 1px solid #eee5da;
+}
+
+tr:hover td {
+    background: #faf4eb;
+}
+
+footer {
+    background: #e9dfd0;
+    color: #79695c;
+}
+
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 32px;
+    }
+}
+header {
+    background:
+        linear-gradient(
+            rgba(40, 30, 20, 0.55),
+            rgba(40, 30, 20, 0.55)
+        ),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66');
+
+    background-size: cover;
+    background-position: center;
+    padding: 90px 20px;
+    color: #fff8ee;
+}
+
+header p {
+    color: #f0e5d6;
+}
+
+header .eyebrow {
+    color: #e9d5b8;
+}
+.book-cover {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    transition: transform 0.3s ease;
+}
+
+.book-card {
+    text-align: center;
+    padding: 24px;
+}
+
+.book-card:hover .book-cover {
+    transform: scale(1.04);
+}
+
+.book-card h3 {
+    font-size: 22px;
+    font-weight: normal;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <p class="eyebrow">READ. DISCOVER. EXPLORE.</p>
+        <h1>Community Library</h1>
+        <p>
+            Discover our book collection and explore
+            the most borrowed titles in our community.
+        </p>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <h2 id="totalBooks">--</h2>
+            <p>Book Titles</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="totalAuthors">--</h2>
+            <p>Authors</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="totalCopies">--</h2>
+            <p>Total Copies</p>
+        </div>
+    </div>
+
+    <section>
+        <p class="eyebrow">COMMUNITY FAVOURITES</p>
+        <h2>Most Popular Books</h2>
+
+        <p class="section-description">
+            The three most borrowed books,
+            ranked using live library records.
+        </p>
+
+        <div id="popularBooks" class="popular-grid">
+            <p class="message">Loading popular books...</p>
+        </div>
+    </section>
+
+    <section>
+        <p class="eyebrow">EXPLORE THE COLLECTION</p>
+        <h2>Book Catalogue</h2>
+
+        <p class="section-description">
+            Browse our complete library catalogue.
+        </p>
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by title, author or ISBN..."
+            aria-label="Search books"
+        >
+
+        <p id="bookCount"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Published</th>
+                        <th>Total Copies</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookTable">
+                    <tr>
+                        <td colspan="5">
+                            Loading catalogue...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Community Library | Powered by Supabase
+    <p>Full Stack Development Internship Assignment</p>
+</footer>
+
+<script>
+    const SUPABASE_URL =
+        "https://rrbvjujphfemilzicrxx.supabase.co";
+
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJyYnZqdWpwaGZlbWlsemljcnh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1Mzc1OTksImV4cCI6MjExMjExMzU5OX0.OE4dCPYG9Lw1chTPlNjbVZxgLYdQLRPQkZd9ifdm4Lk";
+
+    let allBooks = [];
+    const bookISBN = {
+    "The Guide": "9780143039648",
+    "Midnight's Children": "9780099578512",
+    "Train to Pakistan": "9780143065883",
+    "The White Tiger": "9781416562603",
+    "A Suitable Boy": "9780140247725",
+    "Interpreter of Maladies": "9780618101368",
+    "The God of Small Things": "9780679457312",
+    "Em and the Big Hoom": "9780670086283"
+};
+
+    function escapeHTML(value) {
+        const element = document.createElement("div");
+        element.textContent = String(value ?? "");
+        return element.innerHTML;
+    }
+
+    async function loadCatalogue() {
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/rest/v1/books?select=*&order=title.asc`,
+                {
+                    headers: {
+                        apikey: SUPABASE_KEY
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Catalogue request failed");
+            }
+
+            allBooks = await response.json();
+
+            document.getElementById("totalBooks")
+                .textContent = allBooks.length;
+
+            document.getElementById("totalAuthors")
+                .textContent = new Set(
+                    allBooks.map(book => book.author)
+                ).size;
+
+            document.getElementById("totalCopies")
+                .textContent = allBooks.reduce(
+                    (sum, book) => sum + book.copies_total, 0
+                );
+
+            displayBooks(allBooks);
+
+        } catch (error) {
+            console.error(error);
+
+            document.getElementById("bookTable").innerHTML =
+                `<tr>
+                    <td colspan="5" class="error">
+                        Unable to load the catalogue.
+                        Please refresh and try again.
+                    </td>
+                </tr>`;
+        }
+    }
+
+    function displayBooks(books) {
+        const table = document.getElementById("bookTable");
+
+        document.getElementById("bookCount").textContent =
+            `Showing ${books.length} of ${allBooks.length} books`;
+
+        if (books.length === 0) {
+            table.innerHTML =
+                `<tr><td colspan="5">
+                    No books found.
+                </td></tr>`;
+            return;
+        }
+
+        table.innerHTML = books.map(book => `
+            <tr>
+                <td><strong>${escapeHTML(book.title)}</strong></td>
+                <td>${escapeHTML(book.author)}</td>
+                <td>${escapeHTML(book.isbn)}</td>
+                <td>${escapeHTML(book.published_year)}</td>
+                <td>${escapeHTML(book.copies_total)}</td>
+            </tr>
+        `).join("");
+    }
+
+    async function loadPopularBooks() {
+        try {
+            const response = await fetch(
+                `${SUPABASE_URL}/functions/v1/popular-books`,
+                {
+                    headers: {
+                        apikey: SUPABASE_KEY
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Popular books request failed");
+            }
+
+            const books = await response.json();
+
+            const container =
+                document.getElementById("popularBooks");
+
+            if (books.length === 0) {
+                container.textContent =
+                    "No borrowing records found.";
+                return;
+            }
+
+            container.innerHTML = books.map((book, index) => `
+                <article class="book-card">
+                    <img
+                        class="book-cover"
+                        src="https://covers.openlibrary.org/b/isbn/${bookISBN[book.title]}-L.jpg?default=false"
+                        alt="${escapeHTML(book.title)}"
+                        onerror="this.style.display='none'"
+>
+
+                    <span class="rank">
+                        RANK #${index + 1}
+                    </span>
+
+                    <h3>${escapeHTML(book.title)}</h3>
+
+                    <p class="author">
+                        ${escapeHTML(book.author)}
+                    </p>
+
+                    <span class="borrow-count">
+                        ${escapeHTML(book.borrow_count)} borrows
+                    </span>
+                </article>
+            `).join("");
+
+        } catch (error) {
+            console.error(error);
+
+            document.getElementById("popularBooks").innerHTML =
+                `<p class="error">
+                    Unable to load popular books.
+                    Please refresh and try again.
+                </p>`;
+        }
+    }
+
+    document.getElementById("searchInput")
+        .addEventListener("input", function () {
+            const query = this.value.toLowerCase().trim();
+
+            const filtered = allBooks.filter(book =>
+                book.title.toLowerCase().includes(query) ||
+                book.author.toLowerCase().includes(query) ||
+                String(book.isbn ?? "").includes(query)
+            );
+
+            displayBooks(filtered);
+        });
+
+    loadCatalogue();
+    loadPopularBooks();
+</script>
+
+</body>
+</html>
